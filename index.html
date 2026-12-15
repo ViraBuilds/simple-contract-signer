@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Simple Contract Signer — a free, private, browser-only tool where two parties can fill in, sign and share a simple agreement. No account, no backend, no cost.">
+  <meta property="og:title" content="Simple Contract Signer">
+  <meta property="og:description" content="Free two-party agreements, filled in and signed in your browser. No signup, no backend, data never leaves the device.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%232456d6'/%3E%3Cpath%20d='M9.5%2023.5l2.2-6.5L22.2%206.5a2.2%202.2%200%20013.1%203.1L14.6%2020.2l-5.1%203.3z'%20fill='%23fff'/%3E%3C/svg%3E">
+  <title>Simple Contract Signer — free two-party agreements in your browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor">Skip to editor</a>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" focusable="false"><rect width="32" height="32" rx="7" fill="#2456d6"/><path d="M9.5 23.5l2.2-6.5L22.2 6.5a2.2 2.2 0 013.1 3.1L14.6 20.2l-5.1 3.3z" fill="#fff"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1>Simple Contract Signer</h1>
+          <p>Free two-party agreements, signed in your browser. Nothing leaves your device.</p>
+        </div>
+      </div>
+      <nav class="topbar-actions" aria-label="Document actions">
+        <button type="button" id="btn-sample" class="btn btn-ghost" title="Load the filled-in demo agreement">Load sample</button>
+        <button type="button" id="btn-fresh" class="btn btn-ghost" title="Clear everything and start a new agreement">Start fresh</button>
+        <button type="button" id="btn-export" class="btn btn-ghost" title="Download the agreement as a JSON file">Export JSON</button>
+        <button type="button" id="btn-import" class="btn btn-ghost" title="Load an agreement from a JSON file">Import JSON</button>
+        <button type="button" id="btn-share" class="btn btn-primary" title="Create a read-only share link">Share link</button>
+        <input type="file" id="import-file" accept=".json,application/json" aria-label="Import agreement JSON file" hidden>
+      </nav>
+    </div>
+  </header>
+
+  <div class="limits-banner no-print" role="note">
+    <strong>Honest limits:</strong> this is not Docusign. There is no identity verification, no certified audit trail and no legal advice here — the SHA-256 fingerprint is only a tamper-evidence aid computed in your browser. Templates are simple starting points. For important or high-value agreements, check your local law and consider a lawyer or a certified e-signature service.
+  </div>
+
+  <noscript>
+    <div class="noscript-box">This tool needs JavaScript — everything runs locally in your browser, nothing is uploaded. Please enable JavaScript to continue.</div>
+  </noscript>
+
+  <main class="layout">
+    <section id="editor" class="editor no-print" aria-label="Agreement editor">
+
+      <h2 class="step-title"><span class="step-num">1</span> Choose a template</h2>
+      <div class="tpl-grid" role="group" aria-label="Agreement templates">
+        <button type="button" class="tpl-btn" data-template="freelance" aria-pressed="false">
+          <strong>Freelance Service Agreement</strong>
+          <span>Scope, schedule, fees, revisions, IP, cancellation.</span>
+        </button>
+        <button type="button" class="tpl-btn" data-template="nda" aria-pressed="false">
+          <strong>Simple NDA</strong>
+          <span>Mutual-style one-way confidentiality with exclusions.</span>
+        </button>
+        <button type="button" class="tpl-btn" data-template="design" aria-pressed="false">
+          <strong>Website / Design Agreement</strong>
+          <span>Materials, milestones, revisions, ownership of files.</span>
+        </button>
+        <button type="button" class="tpl-btn" data-template="blank" aria-pressed="false">
+          <strong>Blank / Custom</strong>
+          <span>A short scaffold you overwrite with your own terms.</span>
+        </button>
+      </div>
+      <p class="tpl-note">Applying a template replaces the terms text below — your details (parties, dates, payment) are kept.</p>
+
+      <h2 class="step-title"><span class="step-num">2</span> Details</h2>
+      <div class="field-card">
+        <div class="field">
+          <label for="f-title">Agreement title</label>
+          <input type="text" id="f-title" autocomplete="off" placeholder="e.g. Freelance website build — December 2026">
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="f-pa-name">Party A — name <span class="opt">required to sign</span></label>
+            <input type="text" id="f-pa-name" autocomplete="off" placeholder="e.g. Alex Rivera (freelancer)">
+            <label for="f-pa-email" class="sub-label">Party A — email <span class="opt">optional</span></label>
+            <input type="email" id="f-pa-email" autocomplete="off" placeholder="alex@example.com">
+          </div>
+          <div class="field">
+            <label for="f-pb-name">Party B — name <span class="opt">required to sign</span></label>
+            <input type="text" id="f-pb-name" autocomplete="off" placeholder="e.g. Morgan Chen (client)">
+            <label for="f-pb-email" class="sub-label">Party B — email <span class="opt">optional</span></label>
+            <input type="email" id="f-pb-email" autocomplete="off" placeholder="morgan@example.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-scope">Project / scope description</label>
+          <textarea id="f-scope" rows="3" placeholder="What exactly is being agreed? e.g. Design and build a 5-page marketing website including responsive layout and contact form."></textarea>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="f-amount">Payment amount</label>
+            <input type="text" id="f-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,400 or 1500.00">
+          </div>
+          <div class="field">
+            <label for="f-currency">Currency <span class="opt">optional</span></label>
+            <input type="text" id="f-currency" list="currency-list" autocomplete="off" placeholder="USD, EUR, TON…">
+            <datalist id="currency-list">
+              <option value="USD"></option><option value="EUR"></option><option value="GBP"></option>
+              <option value="CHF"></option><option value="JPY"></option><option value="CNY"></option>
+              <option value="CAD"></option><option value="AUD"></option><option value="SEK"></option>
+              <option value="NOK"></option><option value="DKK"></option><option value="INR"></option>
+              <option value="BRL"></option><option value="AED"></option><option value="TRY"></option>
+              <option value="USDT"></option><option value="TON"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="f-start">Start date</label>
+            <input type="date" id="f-start">
+          </div>
+          <div class="field">
+            <label for="f-end">End / delivery date</label>
+            <input type="date" id="f-end">
+          </div>
+        </div>
+      </div>
+
+      <h2 class="step-title"><span class="step-num">3</span> Terms</h2>
+      <div class="field-card">
+        <div class="field">
+          <label for="f-terms">Agreement terms <span class="opt">fully editable</span></label>
+          <textarea id="f-terms" rows="14" spellcheck="true"></textarea>
+          <details class="hint-box">
+            <summary>Placeholders you can use in the terms</summary>
+            <p>
+              <code>{{title}}</code>, <code>{{partyA}}</code>, <code>{{partyB}}</code>,
+              <code>{{partyAEmail}}</code>, <code>{{partyBEmail}}</code>,
+              <code>{{scope}}</code>, <code>{{amountCurrency}}</code>,
+              <code>{{start}}</code>, <code>{{end}}</code>.
+              They are replaced with the details above when the document is built. Delete anything you do not need — the document prints exactly what you keep here.
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <h2 class="step-title"><span class="step-num">4</span> Signatures</h2>
+      <div class="sig-cards">
+        <div class="sig-card" id="sig-card-a">
+          <h3>Party A signature <span class="sig-who" id="sig-who-a"></span></h3>
+          <div class="sig-tabs" role="tablist" aria-label="Party A signature method">
+            <button type="button" class="sig-tab" data-party="sigA" data-mode="draw" role="tab" aria-selected="true">Draw</button>
+            <button type="button" class="sig-tab" data-party="sigA" data-mode="type" role="tab" aria-selected="false">Type name</button>
+          </div>
+          <div class="sig-pane sig-pane-draw" data-pane="sigA-draw">
+            <div class="sig-canvas-wrap">
+              <canvas id="canvas-a" class="sig-canvas" width="1000" height="300" role="img" aria-label="Signature drawing area for Party A"></canvas>
+              <span class="sig-watermark" aria-hidden="true">Draw your signature here</span>
+            </div>
+          </div>
+          <div class="sig-pane sig-pane-type" data-pane="sigA-type" hidden>
+            <div class="sig-type-row">
+              <input type="text" class="sig-typed-input" id="typed-a" autocomplete="off" placeholder="Type your full name" aria-label="Type Party A signature name">
+              <button type="button" class="btn btn-secondary btn-small sig-apply" data-party="sigA">Apply signature</button>
+            </div>
+            <p class="sig-type-note">Your name will be shown in a handwriting style font.</p>
+          </div>
+          <div class="sig-pane-actions">
+            <button type="button" class="btn btn-ghost btn-small sig-clear" data-party="sigA">Clear signature</button>
+          </div>
+          <p class="sig-status" id="sig-status-a">Not signed yet.</p>
+        </div>
+
+        <div class="sig-card" id="sig-card-b">
+          <h3>Party B signature <span class="sig-who" id="sig-who-b"></span></h3>
+          <div class="sig-tabs" role="tablist" aria-label="Party B signature method">
+            <button type="button" class="sig-tab" data-party="sigB" data-mode="draw" role="tab" aria-selected="true">Draw</button>
+            <button type="button" class="sig-tab" data-party="sigB" data-mode="type" role="tab" aria-selected="false">Type name</button>
+          </div>
+          <div class="sig-pane sig-pane-draw" data-pane="sigB-draw">
+            <div class="sig-canvas-wrap">
+              <canvas id="canvas-b" class="sig-canvas" width="1000" height="300" role="img" aria-label="Signature drawing area for Party B"></canvas>
+              <span class="sig-watermark" aria-hidden="true">Draw your signature here</span>
+            </div>
+          </div>
+          <div class="sig-pane sig-pane-type" data-pane="sigB-type" hidden>
+            <div class="sig-type-row">
+              <input type="text" class="sig-typed-input" id="typed-b" autocomplete="off" placeholder="Type your full name" aria-label="Type Party B signature name">
+              <button type="button" class="btn btn-secondary btn-small sig-apply" data-party="sigB">Apply signature</button>
+            </div>
+            <p class="sig-type-note">Your name will be shown in a handwriting style font.</p>
+          </div>
+          <div class="sig-pane-actions">
+            <button type="button" class="btn btn-ghost btn-small sig-clear" data-party="sigB">Clear signature</button>
+          </div>
+          <p class="sig-status" id="sig-status-b">Not signed yet.</p>
+        </div>
+      </div>
+
+      <p class="autosave-status" id="autosave-status">Autosave ready.</p>
+    </section>
+
+    <section class="doc-pane" aria-label="Agreement document preview">
+      <div class="doc-actions no-print">
+        <span class="doc-actions-label">Live preview — this is what prints</span>
+        <button type="button" id="btn-print" class="btn btn-secondary">Print / Save as PDF</button>
+      </div>
+      <article id="document" class="document-card" aria-label="Agreement document"></article>
+    </section>
+  </main>
+
+  <div id="readonly-bar" class="readonly-bar no-print" hidden>
+    <div class="readonly-inner">
+      <p><strong>Read-only shared agreement.</strong> You are viewing a copy created with Simple Contract Signer. The link itself contains the full document and both signatures — anyone who has it can read and re-share it.</p>
+      <div class="readonly-actions">
+        <button type="button" id="btn-edit-copy" class="btn btn-secondary">Open an editable copy in the editor</button>
+        <button type="button" id="btn-print-ro" class="btn btn-ghost">Print / Save as PDF</button>
+      </div>
+      <p id="ro-warning" class="ro-warning" hidden></p>
+    </div>
+  </div>
+
+  <footer class="app-footer no-print">
+    <p>
+      <strong>simple-contract-signer</strong> — free and open source (MIT). It does not verify anyone's identity, keeps no audit trail, and is not legal advice; the SHA-256 fingerprint is a tamper-evidence aid only. For important or high-value agreements, check your local law and consider a lawyer or a certified e-signature service.
+    </p>
+    <p class="footer-small">All data stays in your browser (localStorage). Share links contain the full document and signatures. If this saved you money, donations are welcome — see the README (TON &amp; EVM).</p>
+  </footer>
+
+  <dialog id="share-dialog" class="share-dialog no-print" aria-labelledby="share-dialog-title">
+    <h2 id="share-dialog-title">Shareable read-only link</h2>
+    <div class="share-warn" role="note">
+      <strong>This link contains the entire agreement and both signatures.</strong>
+      Only send it to the other party, over a channel you trust. Anyone with the link can read, print and re-share the document.
+    </div>
+    <label for="share-link">Share link</label>
+    <textarea id="share-link" rows="4" readonly></textarea>
+    <p id="share-length-note" class="share-length-note" hidden></p>
+    <div class="share-dialog-actions">
+      <button type="button" id="btn-copy-link" class="btn btn-primary">Copy link</button>
+      <button type="button" id="btn-close-share" class="btn btn-ghost">Close</button>
+    </div>
+    <p class="share-alt">Prefer a file? Use <strong>Export JSON</strong> in the top bar and send that instead.</p>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
